@@ -2,8 +2,8 @@
             STUDENT REPORT CARD
 ============================================
 Roll No    : 103
-Name       : Chitra Nair
-Department : CSE
+Name       : Mayur Darekar
+Department : AIDS
 --------------------------------------------
 No. Subject                  Marks
 --------------------------------------------
