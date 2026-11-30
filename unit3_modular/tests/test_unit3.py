@@ -10,7 +10,7 @@ import file_handler as fh
 import student_ops as ops
 from validators import *  # noqa: F401,F403
 
-GOOD = dict(roll_no=1, name="Asha Rao", department="CSE",
+GOOD = dict(roll_no=1, name="Mayur Darekar", department="AIDS",
             marks=[90, 85, 78, 92, 88], attended=45, total_classes=50)
 
 
@@ -84,8 +84,8 @@ class TestModules(unittest.TestCase):                 # module tests
 
     def test_update(self):
         records = fresh()
-        ops.update_student(records, 1, name="Asha R", marks={"Maths": 100})
-        self.assertEqual(records[1]["name"], "Asha R")
+        ops.update_student(records, 1, name="Mayur D", marks={"Maths": 100})
+        self.assertEqual(records[1]["name"], "Mayur D")
         self.assertEqual(records[1]["marks"]["Maths"], 100)
         with self.assertRaises(InvalidMarksError):
             ops.update_student(records, 1, marks={"Maths": 101})
@@ -104,14 +104,14 @@ class TestModules(unittest.TestCase):                 # module tests
         ops.add_student(records, 2, "Bo Lin", "ECE", [50, 60, 55, 45, 65], 30, 50)
         s = ops.class_summary(records)
         self.assertEqual(s["count"], 2)
-        self.assertEqual(s["topper"][0], "Asha Rao")
+        self.assertEqual(s["topper"][0], "Mayur D")
         self.assertEqual(s["lowest"][0], "Bo Lin")
-        self.assertEqual(s["ranking"], ["Asha Rao", "Bo Lin"])
+        self.assertEqual(s["ranking"], ["Mayur D", "Bo Lin"])
         self.assertEqual(ops.class_summary({}), {"count": 0})
 
     def test_report_contents(self):
         text = ops.generate_report(fresh()[1])
-        for expected in ("Asha Rao", "Average    : 86.60", "Grade      : A",
+        for expected in ("Mayur D", "Average    : 86.60", "Grade      : A",
                          "90.00%", "PASS"):
             self.assertIn(expected, text)
 
